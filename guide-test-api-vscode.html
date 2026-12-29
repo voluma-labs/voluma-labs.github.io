@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Test REST APIs in VS Code Without Postman (.http files)</title><meta name="description" content="Call and test REST APIs from a .http file inside VS Code – no Postman, no account. Variables, headers, JSON bodies and REST Client compatible."><link rel="canonical" href="https://voluma-labs.github.io/guide-test-api-vscode.html">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="video-speed.png"></head><body>
+<header><a href="">Voluma Labs</a><nav><a href="#extensions">Extensions</a><a href="#guides">Guides</a><a href="privacy.html">Privacy</a></nav></header>
+<main><article><p class="small-note">Guide · VS Code</p><h1>How to test REST APIs in VS Code without Postman</h1>
+<p class="lead">You do not need a separate app or an account to call an API. A plain .http file in your project is enough – and it lives in git with your code.</p>
+<pre style="background:#f6f8fa;padding:16px;border-radius:10px;overflow:auto">@baseUrl = https://httpbin.org
+
+### Get something
+GET {{baseUrl}}/get?hello=world
+
+### Send JSON
+POST {{baseUrl}}/post
+Content-Type: application/json
+
+{ "name": "test" }</pre>
+<h2>1. Install Voluma API Client</h2><p>In VS Code open Extensions (Ctrl+Shift+X), search “Voluma API” and click Install. It is free.</p><h2>2. Create a .http file</h2><p>Create a file named api.http. Write a request on one line, like GET https://httpbin.org/get. Separate requests with ###.</p><h2>3. Click Send Request</h2><p>A “▶ Send Request” link appears above each request. Click it (or press Ctrl+Alt+R) and the response opens beside your code.</p><h2>4. Add variables and headers</h2><p>Define @baseUrl = https://api.example.com at the top and use {{baseUrl}}. Put headers on the lines after the request and the body after a blank line.</p><h2>Tips</h2><ul class="feats"><li>Already using REST Client files? They work as they are.</li><li>Keep secrets out of the file with {{$processEnv TOKEN}}.</li><li>Pro adds request chaining, environments, history and “copy as cURL / fetch / Python”.</li></ul>
+<div class="card" style="margin-top:24px"><img src="api-client.svg" alt=""><h3>Voluma API Client</h3><p>Send HTTP requests from .http files inside VS Code.</p><p><a class="cta" style="background:#5b52fa" href="https://marketplace.visualstudio.com/items?itemName=voluma-labs.voluma-api-client">Install for VS Code – free</a></p><p class="small-note"><a href="api-client.html">More about Voluma API Client</a></p></div></article>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to test REST APIs in VS Code without Postman", "step": [{"@type": "HowToStep", "name": "1. Install Voluma API Client", "text": "In VS Code open Extensions (Ctrl+Shift+X), search \u201cVoluma API\u201d and click Install. It is free."}, {"@type": "HowToStep", "name": "2. Create a .http file", "text": "Create a file named api.http. Write a request on one line, like GET https://httpbin.org/get. Separate requests with ###."}, {"@type": "HowToStep", "name": "3. Click Send Request", "text": "A \u201c\u25b6 Send Request\u201d link appears above each request. Click it (or press Ctrl+Alt+R) and the response opens beside your code."}, {"@type": "HowToStep", "name": "4. Add variables and headers", "text": "Define @baseUrl = https://api.example.com at the top and use {{baseUrl}}. Put headers on the lines after the request and the body after a blank line."}]}</script></main>
+<footer>Voluma Labs · Small, private browser tools. No tracking, no data collected. · <a href="privacy.html">Privacy</a></footer></body></html>

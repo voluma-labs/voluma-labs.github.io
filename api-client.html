@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voluma API Client for VS Code – REST Client Alternative for .http Files</title><meta name="description" content="Send HTTP requests from .http files inside VS Code. Compatible with REST Client files. Variables, environments, request chaining, cURL import."><link rel="canonical" href="https://voluma-labs.github.io/api-client.html">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="video-speed.png"></head><body>
+<header><a href="">Voluma Labs</a><nav><a href="#extensions">Extensions</a><a href="#guides">Guides</a><a href="privacy.html">Privacy</a></nav></header>
+<main><section class="hero"><img src="api-client.svg" width="64" height="64" alt=""><h1>Test APIs right inside VS Code</h1>
+<p class="lead">Write HTTP requests in a plain .http file, click Send, and see the response next to your code. No accounts, no cloud.</p>
+<a class="cta" style="background:#5b52fa" href="https://marketplace.visualstudio.com/items?itemName=voluma-labs.voluma-api-client">Install for VS Code – free</a> <span class="pill">3-day Pro trial</span><span class="pill">No telemetry</span>
+<p class="small-note">Opens the Visual Studio Marketplace. Or search “Voluma API” in the Extensions view.</p></section>
+<div style="display:flex;background:#1e1e1e;border-radius:14px;overflow:hidden;margin:24px 0;font:13px/1.7 Menlo,Consolas,monospace;color:#d4d4d4;flex-wrap:wrap"><pre style="margin:0;padding:16px 18px;flex:1 1 340px;border-right:1px solid #333;white-space:pre-wrap"><span style="color:#c586c0">@baseUrl</span> = https://api.example.com
+
+<span style="color:#6a9955">### Create item</span>
+<span style="color:#999;font-family:system-ui">▶ Send Request | &lt;/&gt; Copy as code</span>
+<b style="color:#569cd6">POST</b> <span style="color:#ce9178">{{baseUrl}}/items</span>
+<span style="color:#9cdcfe">Authorization</span>: Bearer <span style="color:#c586c0">{{login.response.body.$.token}}</span>
+<span style="color:#9cdcfe">Content-Type</span>: application/json
+
+{ "name": "Voluma" }</pre><pre style="margin:0;padding:16px 18px;flex:1 1 300px;white-space:pre-wrap"><span style="background:#2ea04333;color:#3fb950;padding:2px 8px;border-radius:4px;font-weight:bold;font-family:system-ui">201 Created</span>  <span style="font-family:system-ui;color:#aaa">142 ms · 186 B</span>
+
+{
+  <span style="color:#9cdcfe">"id"</span>: <span style="color:#b5cea8">42</span>,
+  <span style="color:#9cdcfe">"name"</span>: <span style="color:#ce9178">"Voluma"</span>,
+  <span style="color:#9cdcfe">"active"</span>: <span style="color:#569cd6">true</span>
+}</pre></div>
+<h2>Features</h2><ul class="feats"><li>Send requests from .http / .rest files with one click or Ctrl+Alt+R</li><li>Works with your existing REST Client files</li><li>Variables, $timestamp, $guid, $randomInt and $processEnv</li><li>Response next to your code: pretty JSON, headers, timing</li><li>Pro: request chaining – reuse a token from the previous response</li><li>Pro: environments (dev, staging, prod), history, copy as cURL / fetch / axios / Python, import from cURL</li></ul>
+<section class="faq"><h2>FAQ</h2><h3>Is it a REST Client alternative?</h3><p>Yes. It reads the same .http and .rest files, so you can switch without rewriting anything, and it is actively maintained.</p><h3>Do I need an account?</h3><p>No. No sign-in, no cloud sync and no telemetry. Your requests stay in your files.</p><h3>Is it free?</h3><p>Sending requests, variables and the response viewer are free forever. Pro is a one-time $4.99 with a 3-day trial – no subscription – and the same key also unlocks the 8 Voluma Labs browser extensions.</p></section>
+<p><a class="cta" style="background:#5b52fa" href="https://marketplace.visualstudio.com/items?itemName=voluma-labs.voluma-api-client">Get Voluma API Client</a></p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Voluma API Client","operatingSystem":"Windows, macOS, Linux","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script></main>
+<footer>Voluma Labs · Small, private browser tools. No tracking, no data collected. · <a href="privacy.html">Privacy</a></footer></body></html>
