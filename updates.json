@@ -1,0 +1,60 @@
+{
+ "addons": {
+  "color-picker-direct@voluma-labs": {
+   "updates": [
+    {
+     "version": "1.1.1",
+     "update_link": "https://voluma-labs.github.io/color-picker-1.1.1.xpi"
+    }
+   ]
+  },
+  "zoom-site-direct@voluma-labs": {
+   "updates": [
+    {
+     "version": "1.0.0",
+     "update_link": "https://voluma-labs.github.io/zoom-1.0.0.xpi"
+    }
+   ]
+  },
+  "volume-booster-direct@voluma-labs": {
+   "updates": [
+    {
+     "version": "1.2.1",
+     "update_link": "https://voluma-labs.github.io/volume-booster-1.2.1.xpi"
+    }
+   ]
+  },
+  "page-ruler-direct@voluma-labs": {
+   "updates": [
+    {
+     "version": "1.1.1",
+     "update_link": "https://voluma-labs.github.io/page-ruler-1.1.1.xpi"
+    }
+   ]
+  },
+  "video-speed-direct@voluma-labs": {
+   "updates": [
+    {
+     "version": "1.1.1",
+     "update_link": "https://voluma-labs.github.io/video-speed-1.1.1.xpi"
+    }
+   ]
+  },
+  "auto-hd-direct@voluma-labs": {
+   "updates": [
+    {
+     "version": "1.0.0",
+     "update_link": "https://voluma-labs.github.io/auto-hd-1.0.0.xpi"
+    }
+   ]
+  },
+  "auto-refresh-direct@voluma-labs": {
+   "updates": [
+    {
+     "version": "1.1.1",
+     "update_link": "https://voluma-labs.github.io/auto-refresh-1.1.1.xpi"
+    }
+   ]
+  }
+ }
+}
