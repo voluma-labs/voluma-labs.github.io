@@ -48,6 +48,14 @@
     }
    ]
   },
+  "screenshot-direct@voluma-labs": {
+   "updates": [
+    {
+     "version": "1.0.0",
+     "update_link": "https://addons.mozilla.org/firefox/downloads/file/5489364/screenshot-1.0.0.xpi"
+    }
+   ]
+  },
   "auto-refresh-direct@voluma-labs": {
    "updates": [
     {
