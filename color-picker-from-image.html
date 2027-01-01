@@ -2,13 +2,13 @@
 <title>Color Picker from Image – Get HEX &amp; RGB Codes from Any Photo (Free, Online)</title>
 <meta name="description" content="Free online color picker from image: upload or paste a photo, click any pixel and copy its HEX, RGB and HSL code. Also extracts the main color palette. Works in your browser, nothing is uploaded.">
 <link rel="canonical" href="https://voluma-labs.github.io/color-picker-from-image.html">
-<link rel="stylesheet" href="style.css"><link rel="icon" href="color-picker.png">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"><link rel="icon" href="mark.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Color Picker from Image","url":"https://voluma-labs.github.io/color-picker-from-image.html","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voluma Labs"}}</script>
 <style>
 .tool{border:1px solid #e4e6eb;border-radius:14px;padding:18px;margin:22px 0;background:#fff}
 #drop{border:2px dashed #c7cbd4;border-radius:12px;padding:34px 16px;text-align:center;cursor:pointer;color:#555;transition:.15s}
-#drop.over{border-color:#8e4ec6;background:#f6f0fc}
-#drop b{color:#8e4ec6}
+#drop.over{border-color:#14213D;background:#EEF1F6}
+#drop b{color:#14213D}
 #wrap{position:relative;display:none;margin-top:14px}
 #cv{max-width:100%;border-radius:10px;cursor:crosshair;display:block;touch-action:none}
 #loupe{position:absolute;width:110px;height:110px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,.35);pointer-events:none;display:none;image-rendering:pixelated}
@@ -17,15 +17,15 @@
 .codes{display:flex;gap:8px;flex-wrap:wrap}
 .codes button{font:600 15px ui-monospace,Menlo,monospace;border:1px solid #d6d9e0;background:#f7f8fa;border-radius:8px;padding:8px 12px;cursor:pointer}
 .codes button:hover{background:#eef0f4}
-#msg{color:#1a7f37;font-size:14px;min-height:18px}
+#msg{color:#15924F;font-size:14px;min-height:18px}
 #pal{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 #pal div{width:56px;border-radius:10px;overflow:hidden;border:1px solid #e4e6eb;cursor:pointer;font:600 11px ui-monospace,monospace;text-align:center}
 #pal div span{display:block;height:44px}
 #hist{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 #hist i{width:26px;height:26px;border-radius:6px;border:1px solid #ddd;cursor:pointer;display:inline-block}
-.promo{background:#f6f0fc;border:1px solid #e3d3f5;border-radius:14px;padding:18px;margin:26px 0}
+.promo{background:#EEF1F6;border:1px solid #D5DBE5;border-radius:14px;padding:18px;margin:26px 0}
 </style></head><body>
-<header><a href="./">Voluma Labs</a><nav><a href="./#extensions">Extensions</a><a href="./#guides">Guides</a><a href="privacy.html">Privacy</a></nav></header>
+<header><div class="bar-in"><a class="brand" href="./"><img src="mark.svg" alt="" width="30" height="28">Voluma Labs</a><nav aria-label="Main"><a href="tools.html">Free tools</a><a href="./#extensions">Extensions</a><a href="./#vscode">VS Code</a><a href="./#guides">Guides</a></nav></div></header>
 <main>
 <section class="hero"><h1>Color Picker from Image</h1>
 <p class="lead">Upload or paste any image, click a pixel and copy its <b>HEX</b>, <b>RGB</b> or <b>HSL</b> code. Free, instant, and private: your image never leaves your browser.</p></section>
@@ -45,7 +45,7 @@
 
 <div class="promo"><h3 style="margin-top:0">Need colors from websites, not just images?</h3>
 <p><b>Color Picker for Firefox</b> puts a zoom-loupe eyedropper on any web page: click any pixel and the HEX code is copied. No screenshots needed.</p>
-<a class="cta" style="background:#8e4ec6" href="https://addons.mozilla.org/firefox/addon/voluma-color-picker/">Add Color Picker to Firefox – free</a> <a href="color-picker.html">Learn more</a></div>
+<a class="cta" href="https://addons.mozilla.org/firefox/addon/voluma-color-picker/">Add Color Picker to Firefox – free</a> <a href="color-picker.html">Learn more</a></div>
 
 <h2>How to get a color code from an image</h2>
 <ol><li>Click the box above and choose your image (or drag it in, or paste a screenshot).</li>
@@ -59,7 +59,7 @@
 <h3>What is the difference between HEX, RGB and HSL?</h3><p>They are three ways to write the same color. HEX (like #FF6B1A) is common in web design, RGB lists the red, green and blue values, and HSL describes hue, saturation and lightness.</p>
 <h3>Is it free?</h3><p>Yes, completely free with no sign-up.</p>
 </main>
-<footer><p>© Voluma Labs · <a href="privacy.html">Privacy</a> · <a href="./">All tools</a></p></footer>
+<footer><div class="in"><img src="mark.svg" alt="" width="28" height="26"><span><b style="color:#fff">Voluma Labs</b>. Small, private tools for your browser and editor. No tracking and no accounts.</span><span style="margin-left:auto"><a href="tools.html">Free tools</a>&nbsp;&nbsp; <a href="privacy.html">Privacy</a></span></div></footer>
 <script>
 const $=id=>document.getElementById(id);const cv=$('cv'),cx=cv.getContext('2d',{willReadFrequently:true}),lp=$('loupe'),lx=lp.getContext('2d');
 let hist=[];
