@@ -14,3 +14,6 @@ VT.size=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed
 VT.drop=(el,input,cb)=>{el.onclick=()=>input.click();input.onchange=e=>cb([...e.target.files]);['dragover','dragenter'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();el.classList.add('over')}));['dragleave','drop'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();el.classList.remove('over')}));el.addEventListener('drop',e=>cb([...e.dataTransfer.files]))};
 VT.dl=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)};
 document.addEventListener('DOMContentLoaded',()=>{VT.render();const k=ls.get('vt_key');if(k&&VT.isPro())VT.validate(k).then(v=>{if(v===false){ls.set('vt_pro','0');VT.render()}})});
+// PWA: offline + install
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+let vtPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();vtPrompt=e;const b=document.getElementById('vt-install'),h=document.getElementById('vt-inst-hint');if(b){b.style.display='inline-block';if(h)h.style.display='none';b.onclick=async()=>{vtPrompt.prompt();await vtPrompt.userChoice;vtPrompt=null;b.style.display='none'}}});
