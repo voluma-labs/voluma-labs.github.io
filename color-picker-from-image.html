@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Color Picker from Image – Get HEX &amp; RGB Codes from Any Photo (Free, Online)</title>
+<meta name="description" content="Free online color picker from image: upload or paste a photo, click any pixel and copy its HEX, RGB and HSL code. Also extracts the main color palette. Works in your browser, nothing is uploaded.">
+<link rel="canonical" href="https://voluma-labs.github.io/color-picker-from-image.html">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="color-picker.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Color Picker from Image","url":"https://voluma-labs.github.io/color-picker-from-image.html","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voluma Labs"}}</script>
+<style>
+.tool{border:1px solid #e4e6eb;border-radius:14px;padding:18px;margin:22px 0;background:#fff}
+#drop{border:2px dashed #c7cbd4;border-radius:12px;padding:34px 16px;text-align:center;cursor:pointer;color:#555;transition:.15s}
+#drop.over{border-color:#8e4ec6;background:#f6f0fc}
+#drop b{color:#8e4ec6}
+#wrap{position:relative;display:none;margin-top:14px}
+#cv{max-width:100%;border-radius:10px;cursor:crosshair;display:block;touch-action:none}
+#loupe{position:absolute;width:110px;height:110px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,.35);pointer-events:none;display:none;image-rendering:pixelated}
+.out{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}
+#sw{width:64px;height:64px;border-radius:12px;border:1px solid #ddd;background:#fff}
+.codes{display:flex;gap:8px;flex-wrap:wrap}
+.codes button{font:600 15px ui-monospace,Menlo,monospace;border:1px solid #d6d9e0;background:#f7f8fa;border-radius:8px;padding:8px 12px;cursor:pointer}
+.codes button:hover{background:#eef0f4}
+#msg{color:#1a7f37;font-size:14px;min-height:18px}
+#pal{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#pal div{width:56px;border-radius:10px;overflow:hidden;border:1px solid #e4e6eb;cursor:pointer;font:600 11px ui-monospace,monospace;text-align:center}
+#pal div span{display:block;height:44px}
+#hist{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#hist i{width:26px;height:26px;border-radius:6px;border:1px solid #ddd;cursor:pointer;display:inline-block}
+.promo{background:#f6f0fc;border:1px solid #e3d3f5;border-radius:14px;padding:18px;margin:26px 0}
+</style></head><body>
+<header><a href="./">Voluma Labs</a><nav><a href="./#extensions">Extensions</a><a href="./#guides">Guides</a><a href="privacy.html">Privacy</a></nav></header>
+<main>
+<section class="hero"><h1>Color Picker from Image</h1>
+<p class="lead">Upload or paste any image, click a pixel and copy its <b>HEX</b>, <b>RGB</b> or <b>HSL</b> code. Free, instant, and private: your image never leaves your browser.</p></section>
+
+<div class="tool">
+<div id="drop" tabindex="0"><b>Click to choose an image</b>, drag it here, or paste with Ctrl+V / ⌘V<br><span class="small-note">PNG, JPG, WebP, GIF · nothing is uploaded</span></div>
+<input type="file" id="file" accept="image/*" hidden>
+<div id="wrap"><canvas id="cv"></canvas><canvas id="loupe" width="110" height="110"></canvas></div>
+<div class="out" id="out" style="display:none">
+<div id="sw"></div>
+<div><div class="codes"><button id="hex">#FFFFFF</button><button id="rgb">rgb(255, 255, 255)</button><button id="hsl">hsl(0, 0%, 100%)</button></div>
+<div id="msg">Click a code to copy it.</div></div>
+</div>
+<div id="palbox" style="display:none"><h3 style="margin:18px 0 4px">Main colors in this image</h3><div id="pal"></div>
+<h3 style="margin:14px 0 0;font-size:15px">Your picks</h3><div id="hist"></div></div>
+</div>
+
+<div class="promo"><h3 style="margin-top:0">Need colors from websites, not just images?</h3>
+<p><b>Color Picker for Firefox</b> puts a zoom-loupe eyedropper on any web page: click any pixel and the HEX code is copied. No screenshots needed.</p>
+<a class="cta" style="background:#8e4ec6" href="https://addons.mozilla.org/firefox/addon/voluma-color-picker/">Add Color Picker to Firefox – free</a> <a href="color-picker.html">Learn more</a></div>
+
+<h2>How to get a color code from an image</h2>
+<ol><li>Click the box above and choose your image (or drag it in, or paste a screenshot).</li>
+<li>Move over the image: the loupe shows the exact pixel.</li>
+<li>Click to pick the color, then click HEX, RGB or HSL to copy it.</li>
+<li>Use the palette to grab the image's main colors in one click.</li></ol>
+
+<h2>FAQ</h2>
+<h3>Is my image uploaded anywhere?</h3><p>No. The image is read and processed only inside your browser. Nothing is sent to a server.</p>
+<h3>Can I pick a color from a screenshot?</h3><p>Yes. Take a screenshot, then press Ctrl+V (Windows) or ⌘V (Mac) on this page to paste it.</p>
+<h3>What is the difference between HEX, RGB and HSL?</h3><p>They are three ways to write the same color. HEX (like #FF6B1A) is common in web design, RGB lists the red, green and blue values, and HSL describes hue, saturation and lightness.</p>
+<h3>Is it free?</h3><p>Yes, completely free with no sign-up.</p>
+</main>
+<footer><p>© Voluma Labs · <a href="privacy.html">Privacy</a> · <a href="./">All tools</a></p></footer>
+<script>
+const $=id=>document.getElementById(id);const cv=$('cv'),cx=cv.getContext('2d',{willReadFrequently:true}),lp=$('loupe'),lx=lp.getContext('2d');
+let hist=[];
+const hex=(r,g,b)=>'#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
+function hsl(r,g,b){r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b);let h=0,s=0,l=(M+m)/2;if(M!==m){const d=M-m;s=l>.5?d/(2-M-m):d/(M+m);h=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4;h*=60}return `hsl(${Math.round(h)}, ${Math.round(s*100)}%, ${Math.round(l*100)}%)`}
+function show(r,g,b,save){$('sw').style.background=hex(r,g,b);$('hex').textContent=hex(r,g,b);$('rgb').textContent=`rgb(${r}, ${g}, ${b})`;$('hsl').textContent=hsl(r,g,b);$('out').style.display='flex';
+ if(save){hist.unshift(hex(r,g,b));hist=[...new Set(hist)].slice(0,12);$('hist').innerHTML=hist.map(h=>`<i title="${h}" style="background:${h}"></i>`).join('');}}
+function load(file){if(!file||!file.type.startsWith('image/'))return;const img=new Image();img.onload=()=>{const max=2000,s=Math.min(1,max/Math.max(img.width,img.height));cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);cx.drawImage(img,0,0,cv.width,cv.height);$('wrap').style.display='block';palette();URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(file)}
+function pos(e){const r=cv.getBoundingClientRect(),p=e.touches?e.touches[0]:e;return{x:Math.floor((p.clientX-r.left)*cv.width/r.width),y:Math.floor((p.clientY-r.top)*cv.height/r.height),cx:p.clientX-r.left,cy:p.clientY-r.top}}
+function px(x,y){x=Math.max(0,Math.min(cv.width-1,x));y=Math.max(0,Math.min(cv.height-1,y));const d=cx.getImageData(x,y,1,1).data;return[d[0],d[1],d[2]]}
+function move(e){const p=pos(e);lx.imageSmoothingEnabled=false;lx.clearRect(0,0,110,110);lx.drawImage(cv,p.x-5,p.y-5,11,11,0,0,110,110);lx.strokeStyle='#fff';lx.lineWidth=2;lx.strokeRect(50,50,10,10);lx.strokeStyle='#000';lx.lineWidth=1;lx.strokeRect(49,49,12,12);lp.style.display='block';lp.style.left=(p.cx+18)+'px';lp.style.top=(p.cy-128)+'px';show(...px(p.x,p.y),false)}
+cv.addEventListener('mousemove',move);cv.addEventListener('mouseleave',()=>lp.style.display='none');
+cv.addEventListener('click',e=>{const p=pos(e);show(...px(p.x,p.y),true)});
+cv.addEventListener('touchmove',e=>{e.preventDefault();move(e)},{passive:false});cv.addEventListener('touchend',()=>{lp.style.display='none';$('hist')&&show(...hexToRgb($('hex').textContent),true)});
+function hexToRgb(h){return[1,3,5].map(i=>parseInt(h.substr(i,2),16))}
+function palette(){const w=80,h=Math.max(1,Math.round(80*cv.height/cv.width)),t=document.createElement('canvas');t.width=w;t.height=h;const tx=t.getContext('2d');tx.drawImage(cv,0,0,w,h);const d=tx.getImageData(0,0,w,h).data,b={};
+ for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const k=(d[i]>>4)+','+(d[i+1]>>4)+','+(d[i+2]>>4);(b[k]=b[k]||{n:0,r:0,g:0,b:0});b[k].n++;b[k].r+=d[i];b[k].g+=d[i+1];b[k].b+=d[i+2]}
+ const top=Object.values(b).sort((a,c)=>c.n-a.n);const picks=[];for(const c of top){const col=[c.r/c.n|0,c.g/c.n|0,c.b/c.n|0];if(picks.every(p=>Math.abs(p[0]-col[0])+Math.abs(p[1]-col[1])+Math.abs(p[2]-col[2])>60))picks.push(col);if(picks.length>=8)break}
+ $('pal').innerHTML=picks.map(c=>`<div data-c="${c}"><span style="background:${hex(...c)}"></span>${hex(...c)}</div>`).join('');$('palbox').style.display='block'}
+$('pal').addEventListener('click',e=>{const d=e.target.closest('[data-c]');if(d){show(...d.dataset.c.split(',').map(Number),true);copy(hex(...d.dataset.c.split(',').map(Number)))}});
+$('hist').addEventListener('click',e=>{if(e.target.title){show(...hexToRgb(e.target.title),false);copy(e.target.title)}});
+function copy(t){navigator.clipboard?.writeText(t).then(()=>{$('msg').textContent='Copied '+t},()=>{$('msg').textContent='Select and copy: '+t})}
+['hex','rgb','hsl'].forEach(id=>$(id).addEventListener('click',()=>copy($(id).textContent)));
+const drop=$('drop');drop.onclick=()=>$('file').click();drop.onkeydown=e=>{if(e.key==='Enter')$('file').click()};$('file').onchange=e=>load(e.target.files[0]);
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>load(e.dataTransfer.files[0]));
+document.addEventListener('paste',e=>{for(const it of e.clipboardData.items){if(it.type.startsWith('image/')){load(it.getAsFile());break}}});
+</script></body></html>
