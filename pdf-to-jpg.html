@@ -21,6 +21,6 @@ $('go').onclick=async()=>{let sc=+$('sc').value,n=doc.numPages;if(!VT.isPro()){i
 const t=$('fmt').value,ext=t==='image/png'?'png':'jpg',base=file.name.replace(/\.pdf$/i,'');out=[];$('list').innerHTML='';
 for(let i=1;i<=n;i++){$('st').textContent=`Page ${i}/${n}…`;const pg=await doc.getPage(i),vp=pg.getViewport({scale:sc}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:vp}).promise;
 const b=await new Promise(r=>c.toBlob(r,t,0.9)),name=`${base}-page-${i}.${ext}`;out.push({b,name});const li=document.createElement('li');li.innerHTML=`<span class="n">${name}</span><span class="s">${c.width}×${c.height} · ${VT.size(b.size)}</span><button>Download</button>`;li.querySelector('button').onclick=()=>VT.dl(b,name);$('list').append(li)}
-$('st').textContent=`Done: ${n} images`;$('zip').style.display=n>1?'inline-block':'none'};
+$('st').textContent=`Done: ${n} images`;VT.done('Images ready. Need every page in print quality (300 dpi)?');$('zip').style.display=n>1?'inline-block':'none'};
 $('zip').onclick=async()=>{const z=new JSZip();out.forEach(o=>z.file(o.name,o.b));VT.dl(await z.generateAsync({type:'blob'}),file.name.replace(/\.pdf$/i,'')+'-images.zip')};
 </script><script></script></body></html>
