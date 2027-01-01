@@ -1,0 +1,13 @@
+.tool{border:1px solid #e4e6eb;border-radius:14px;padding:18px;margin:22px 0;background:#fff}
+.drop{border:2px dashed #c7cbd4;border-radius:12px;padding:34px 16px;text-align:center;cursor:pointer;color:#555;transition:.15s}
+.drop.over{border-color:#2f6fed;background:#eef4ff}.drop b{color:#2f6fed}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.list{margin:12px 0;padding:0;list-style:none}.list li{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid #eef0f4;border-radius:10px;margin:6px 0;font-size:15px}
+.list li .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.list li .s{color:#666;font-size:13px;white-space:nowrap}
+.list li button,.btn2{border:1px solid #d6d9e0;background:#f7f8fa;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14px}
+.go{background:#2f6fed;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-weight:700;font-size:16px;cursor:pointer}.go:disabled{opacity:.5;cursor:default}
+.good{color:#1a7f37;font-weight:600}.note{color:#666;font-size:14px}
+.pro{background:#fff8ef;border:1px solid #ffd9b0;border-radius:14px;padding:16px;margin:18px 0}
+.pro input{font:15px ui-monospace,monospace;padding:8px;border:1px solid #d6d9e0;border-radius:8px;width:250px}
+.promo{background:#f4f6fb;border:1px solid #e1e6f0;border-radius:14px;padding:18px;margin:26px 0}
+.badge{display:inline-block;background:#1a7f37;color:#fff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
